@@ -1,0 +1,677 @@
+{
+  "info": {
+    "_postman_id": "b7a1f0c2-3f8e-4d61-9a2b-0c5e7d4a1b23",
+    "name": "BVA - IGCSE Course Service",
+    "description": "Bo test BVA (Boundary Value Analysis) cho Course Service. Chay bang `npm run test:bva` (newman wrapper tu tao fixture qua API). Moi folder = 1 group trong data/BVA_Data.json.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "createCourse",
+      "item": [
+        {
+          "name": "CreateCourse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedTitle = pm.iterationData.get(\"title\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Kiem tra du lieu tra ve`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(jsonData.title).to.eql(expectedTitle);",
+                  "        pm.expect(jsonData.courseId).to.not.be.null;",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"price\": {{price}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_base}}/courses",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateCourse",
+      "item": [
+        {
+          "name": "UpdateCourse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedTitle = pm.iterationData.get(\"title\");",
+                  "const expectedPrice = Number(pm.iterationData.get(\"price\"));",
+                  "const expectedCourseId = Number(pm.iterationData.get(\"course_id\"));",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Kiem tra du lieu cap nhat`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(jsonData.title).to.eql(expectedTitle);",
+                  "        pm.expect(Number(jsonData.price)).to.eql(expectedPrice);",
+                  "        pm.expect(Number(jsonData.courseId)).to.eql(expectedCourseId);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"price\": {{price}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "detailCourse",
+      "item": [
+        {
+          "name": "DetailCourse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedCourseId = Number(pm.iterationData.get(\"course_id\"));",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac thuc du lieu ID`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(Number(jsonData.courseId)).to.eql(expectedCourseId);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_b_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteCourse",
+      "item": [
+        {
+          "name": "DeleteCourse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "createLesson",
+      "item": [
+        {
+          "name": "CreateLesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedOrderIndex = Number(pm.iterationData.get(\"order_index\"));",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Kiem tra bai hoc duoc luu`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(Number(jsonData.orderIndex)).to.eql(expectedOrderIndex);",
+                  "        pm.expect(jsonData.lessonId).to.not.be.null;",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\",\n  \"orderIndex\": {{order_index}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}/lessons",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "lessons"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "detailLesson",
+      "item": [
+        {
+          "name": "DetailLesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedLessonId = Number(pm.iterationData.get(\"lesson_id\"));",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac thuc du lieu bai hoc`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(Number(jsonData.lessonId)).to.eql(expectedLessonId);",
+                  "        pm.expect(jsonData).to.have.property(\"title\");",
+                  "        pm.expect(jsonData).to.have.property(\"orderIndex\");",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/lessons/{{lesson_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "lessons",
+                "{{lesson_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "updateLesson",
+      "item": [
+        {
+          "name": "UpdateLesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "const expectedTitle = pm.iterationData.get(\"title\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac nhan tieu de da cap nhat`, function () {",
+                  "        const jsonData = pm.response.json();",
+                  "        pm.expect(jsonData.title).to.eql(expectedTitle);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"{{title}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url_base}}/courses/lessons/{{lesson_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "lessons",
+                "{{lesson_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "deleteLesson",
+      "item": [
+        {
+          "name": "DeleteLesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac nhan thong bao xoa`, function () {",
+                  "        pm.expect(pm.response.text()).to.include(\"Đã xóa bài học\");",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/lessons/{{lesson_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "lessons",
+                "{{lesson_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{approved_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "approveCourse",
+      "item": [
+        {
+          "name": "ApproveCourse",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac nhan noi dung duyet`, function () {",
+                  "        pm.expect(pm.response.text()).to.include(\"Duyệt thành công\");",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}/approve",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "approve"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "completedLesson",
+      "item": [
+        {
+          "name": "CompletedLesson",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Xac nhan thong bao hoan thanh`, function () {",
+                  "        pm.expect(pm.response.text()).to.include(\"Đã đánh dấu hoàn thành bài học\");",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}/lessons/{{lesson_id}}/complete",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "lessons",
+                "{{lesson_id}}",
+                "complete"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "studentProgress",
+      "item": [
+        {
+          "name": "StudentProgress",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expectedStatus = Number(pm.iterationData.get(\"expected_status\"));",
+                  "const testId = pm.iterationData.get(\"test_id\");",
+                  "const testDescription = pm.iterationData.get(\"description\");",
+                  "",
+                  "pm.test(`${testId}: ${testDescription}`, function () {",
+                  "    pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    pm.test(`${testId} - Kiem tra gia tri tien do`, function () {",
+                  "        const progress = pm.response.json();",
+                  "        pm.expect(progress).to.be.a(\"number\");",
+                  "        pm.expect(progress).to.be.at.least(0);",
+                  "        pm.expect(progress).to.be.at.most(100);",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url_base}}/courses/{{course_id}}/progress/{{student_id}}",
+              "host": [
+                "{{url_base}}"
+              ],
+              "path": [
+                "courses",
+                "{{course_id}}",
+                "progress",
+                "{{student_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "delete_course_id",
+      "value": ""
+    },
+    {
+      "key": "delete_lesson_id",
+      "value": ""
+    }
+  ]
+}

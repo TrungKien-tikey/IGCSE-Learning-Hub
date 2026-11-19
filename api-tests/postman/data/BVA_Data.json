@@ -1,0 +1,492 @@
+[
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_01",
+    "description": "Bien duoi - 1 (gia am)",
+    "title": "[BVA] Create CR_01",
+    "price": -1,
+    "expected_status": 400
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_02",
+    "description": "Ngay bien duoi (mien phi)",
+    "title": "[BVA] Create CR_02",
+    "price": 0,
+    "expected_status": 200
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_03",
+    "description": "Bien duoi + 1",
+    "title": "[BVA] Create CR_03",
+    "price": 1,
+    "expected_status": 200
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_04",
+    "description": "Gia tri Nominal",
+    "title": "[BVA] Create CR_04",
+    "price": 5000000,
+    "expected_status": 200
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_05",
+    "description": "Bien tren - 1",
+    "title": "[BVA] Create CR_05",
+    "price": 9999999,
+    "expected_status": 200
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_06",
+    "description": "Ngay bien tren",
+    "title": "[BVA] Create CR_06",
+    "price": 10000000,
+    "expected_status": 200
+  },
+  {
+    "group": "createCourse",
+    "test_id": "TC_CR_07",
+    "description": "Bien tren + 1 (vuot gioi han)",
+    "title": "[BVA] Create CR_07",
+    "price": 10000001,
+    "expected_status": 400
+  },
+
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_01",
+    "description": "Bien duoi - 1 (gia am)",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": -1,
+    "expected_status": 400
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_02",
+    "description": "Ngay bien duoi (mien phi)",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 0,
+    "expected_status": 200
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_03",
+    "description": "Bien duoi + 1",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 1,
+    "expected_status": 200
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_04",
+    "description": "Gia tri Nominal",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 5000000,
+    "expected_status": 200
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_05",
+    "description": "Bien tren - 1",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 9999999,
+    "expected_status": 200
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_06",
+    "description": "Ngay bien tren",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 10000000,
+    "expected_status": 200
+  },
+  {
+    "group": "updateCourse",
+    "test_id": "TC_UP_07",
+    "description": "Bien tren + 1 (vuot gioi han)",
+    "course_id": "OWNED",
+    "title": "[BVA] Updated",
+    "price": 10000001,
+    "expected_status": 400
+  },
+
+  {
+    "group": "detailCourse",
+    "test_id": "TC_RD_01",
+    "description": "Bien duoi - 1 (ID khong hop le)",
+    "course_id": 0,
+    "expected_status": 400
+  },
+  {
+    "group": "detailCourse",
+    "test_id": "TC_RD_02",
+    "description": "Bien tren + 1 (ID vuot dai)",
+    "course_id": 10000001,
+    "expected_status": 400
+  },
+  {
+    "group": "detailCourse",
+    "test_id": "TC_RD_03",
+    "description": "ID hop le (hoc sinh da dang ky)",
+    "course_id": "ENROLLED",
+    "expected_status": 200
+  },
+  {
+    "group": "detailCourse",
+    "test_id": "TC_RD_04",
+    "description": "ID trong dai nhung khong ton tai",
+    "course_id": 9999999,
+    "expected_status": 404
+  },
+
+  {
+    "group": "deleteCourse",
+    "test_id": "TC_DE_01",
+    "description": "ID khong ton tai (bien duoi)",
+    "course_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "deleteCourse",
+    "test_id": "TC_DE_02",
+    "description": "ID vuot dai (bien tren)",
+    "course_id": 10000001,
+    "expected_status": 404
+  },
+  {
+    "group": "deleteCourse",
+    "test_id": "TC_DE_03",
+    "description": "Xoa thanh cong khoa hoc 1",
+    "course_id": "DISPOSABLE_1",
+    "expected_status": 204
+  },
+  {
+    "group": "deleteCourse",
+    "test_id": "TC_DE_04",
+    "description": "Xoa thanh cong khoa hoc 2",
+    "course_id": "DISPOSABLE_2",
+    "expected_status": 204
+  },
+  {
+    "group": "deleteCourse",
+    "test_id": "TC_DE_05",
+    "description": "Xoa thanh cong khoa hoc 3",
+    "course_id": "DISPOSABLE_3",
+    "expected_status": 204
+  },
+
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_01",
+    "description": "Bien duoi - 1 (orderIndex am/khong hop le)",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_01",
+    "order_index": 0,
+    "expected_status": 400
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_02",
+    "description": "Ngay bien duoi",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_02",
+    "order_index": 1,
+    "expected_status": 200
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_03",
+    "description": "Bien duoi + 1",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_03",
+    "order_index": 2,
+    "expected_status": 200
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_04",
+    "description": "Gia tri Nominal",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_04",
+    "order_index": 50,
+    "expected_status": 200
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_05",
+    "description": "Bien tren - 1",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_05",
+    "order_index": 999,
+    "expected_status": 200
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_06",
+    "description": "Ngay bien tren",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_06",
+    "order_index": 1000,
+    "expected_status": 200
+  },
+  {
+    "group": "createLesson",
+    "test_id": "TC_AL_07",
+    "description": "Bien tren + 1 (vuot gioi han)",
+    "course_id": "OWNED",
+    "title": "[BVA] Lesson AL_07",
+    "order_index": 1001,
+    "expected_status": 400
+  },
+
+  {
+    "group": "detailLesson",
+    "test_id": "TC_L_RD_01",
+    "description": "ID khong ton tai (bien duoi)",
+    "lesson_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "detailLesson",
+    "test_id": "TC_L_RD_02",
+    "description": "ID vuot dai (bien tren)",
+    "lesson_id": 10000001,
+    "expected_status": 404
+  },
+  {
+    "group": "detailLesson",
+    "test_id": "TC_L_RD_03",
+    "description": "ID hop le",
+    "lesson_id": "ENROLLED_LESSON",
+    "expected_status": 200
+  },
+  {
+    "group": "detailLesson",
+    "test_id": "TC_L_RD_04",
+    "description": "ID trong dai nhung khong ton tai",
+    "lesson_id": 9999999,
+    "expected_status": 404
+  },
+
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_01",
+    "description": "Tieu de trong (invalid)",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "",
+    "expected_status": 400
+  },
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_02",
+    "description": "1 ky tu (bien duoi)",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "A",
+    "expected_status": 200
+  },
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_03",
+    "description": "Do dai binh thuong",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "Java Basic",
+    "expected_status": 200
+  },
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_04",
+    "description": "Bien tren - 1 (254 ky tu)",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected_status": 200
+  },
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_05",
+    "description": "Ngay bien tren (255 ky tu)",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected_status": 200
+  },
+  {
+    "group": "updateLesson",
+    "test_id": "TC_LU_06",
+    "description": "Bien tren + 1 (256 ky tu, vuot gioi han)",
+    "lesson_id": "ENROLLED_LESSON",
+    "title": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected_status": 400
+  },
+
+  {
+    "group": "deleteLesson",
+    "test_id": "TC_L_DEL_01",
+    "description": "ID khong ton tai (bien duoi)",
+    "lesson_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "deleteLesson",
+    "test_id": "TC_L_DEL_02",
+    "description": "ID vuot dai (bien tren)",
+    "lesson_id": 10000001,
+    "expected_status": 404
+  },
+  {
+    "group": "deleteLesson",
+    "test_id": "TC_L_DEL_03",
+    "description": "Xoa thanh cong bai hoc 1",
+    "lesson_id": "DISPOSABLE_LESSON_1",
+    "expected_status": 200
+  },
+  {
+    "group": "deleteLesson",
+    "test_id": "TC_L_DEL_04",
+    "description": "Xoa thanh cong bai hoc 2",
+    "lesson_id": "DISPOSABLE_LESSON_2",
+    "expected_status": 200
+  },
+  {
+    "group": "deleteLesson",
+    "test_id": "TC_L_DEL_05",
+    "description": "Xoa thanh cong bai hoc 3",
+    "lesson_id": "DISPOSABLE_LESSON_3",
+    "expected_status": 200
+  },
+
+  {
+    "group": "approveCourse",
+    "test_id": "TC_AP_01",
+    "description": "ID khong ton tai (bien duoi)",
+    "course_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "approveCourse",
+    "test_id": "TC_AP_02",
+    "description": "Duyet khoa hoc dang cho duyet",
+    "course_id": "PENDING",
+    "expected_status": 200
+  },
+  {
+    "group": "approveCourse",
+    "test_id": "TC_AP_03",
+    "description": "ID vuot dai (bien tren)",
+    "course_id": 10000001,
+    "expected_status": 404
+  },
+  {
+    "group": "approveCourse",
+    "test_id": "TC_AP_04",
+    "description": "ID trong dai nhung khong ton tai",
+    "course_id": 9999999,
+    "expected_status": 404
+  },
+
+  {
+    "group": "completedLesson",
+    "test_id": "TC_MC_01",
+    "description": "courseId = 0 (ngoai dai)",
+    "course_id": 0,
+    "lesson_id": "ENROLLED_LESSON",
+    "expected_status": 404
+  },
+  {
+    "group": "completedLesson",
+    "test_id": "TC_MC_02",
+    "description": "lessonId = 0 (ngoai dai)",
+    "course_id": "ENROLLED",
+    "lesson_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "completedLesson",
+    "test_id": "TC_MC_03",
+    "description": "Danh dau hoan thanh hop le",
+    "course_id": "ENROLLED",
+    "lesson_id": "ENROLLED_LESSON",
+    "expected_status": 200
+  },
+  {
+    "group": "completedLesson",
+    "test_id": "TC_MC_04",
+    "description": "courseId vuot dai",
+    "course_id": 10000001,
+    "lesson_id": "ENROLLED_LESSON",
+    "expected_status": 404
+  },
+  {
+    "group": "completedLesson",
+    "test_id": "TC_MC_05",
+    "description": "lessonId vuot dai",
+    "course_id": "ENROLLED",
+    "lesson_id": 10000001,
+    "expected_status": 404
+  },
+
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_01",
+    "description": "courseId = 0 (ngoai dai)",
+    "course_id": 0,
+    "student_id": "VALID_STUDENT",
+    "expected_status": 404
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_02",
+    "description": "courseId vuot dai",
+    "course_id": 10000001,
+    "student_id": "VALID_STUDENT",
+    "expected_status": 404
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_03",
+    "description": "Tien do hop le cua hoc sinh da dang ky",
+    "course_id": "ENROLLED",
+    "student_id": "VALID_STUDENT",
+    "expected_status": 200
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_04",
+    "description": "studentId = 0 (ngoai dai)",
+    "course_id": "ENROLLED",
+    "student_id": 0,
+    "expected_status": 404
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_05",
+    "description": "studentId vuot dai",
+    "course_id": "ENROLLED",
+    "student_id": 10000001,
+    "expected_status": 404
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_06",
+    "description": "studentId trong dai nhung khong ton tai",
+    "course_id": "ENROLLED",
+    "student_id": 9999999,
+    "expected_status": 200
+  },
+  {
+    "group": "studentProgress",
+    "test_id": "TC_PG_07",
+    "description": "studentId ngay bien tren",
+    "course_id": "ENROLLED",
+    "student_id": 10000000,
+    "expected_status": 200
+  }
+]

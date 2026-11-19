@@ -1,0 +1,18 @@
+{
+  "name": "igcse-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman/Newman API tests and BVA runner for IGCSE Learning Hub",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test:bva": "node scripts/run-bva.js",
+    "test:unit": "newman run postman/UnitTest_IGCSE_Collections.postman_collection.json -e postman/Dev_Environment.postman_environment.json",
+    "test:api": "npm run test:unit && npm run test:bva"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}
