@@ -163,7 +163,7 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCourse(@PathVariable Long id, @RequestBody Course courseDetails,
+    public ResponseEntity<?> updateCourse(@PathVariable Long id, @Valid @RequestBody Course courseDetails,
             @RequestHeader("Authorization") String tokenHeader) {
         Long userId = getUserIdFromHeader(tokenHeader);
         if (userId == null) {

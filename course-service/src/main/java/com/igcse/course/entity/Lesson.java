@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 @Entity
@@ -23,6 +25,8 @@ public class Lesson {
     @Column(columnDefinition = "TEXT")
     private String content;
 
+    @Min(value = 1, message = "Thứ tự bài học phải lớn hơn hoặc bằng 1")
+    @Max(value = 1000, message = "Thứ tự bài học không được vượt quá 1000")
     private Integer orderIndex;
 
     // --- CÁC TRƯỜNG LƯU LINK & FILE ---
